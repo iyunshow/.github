@@ -46,7 +46,7 @@ Fundada en 2015 en Wuhan, **YunShow Interactive Technology (Wuhan) Co., Ltd.** e
 
 ## Canales Oficiales y Contacto
 
-- **Consultas Comerciales y de Investigación por Escrito** (`sin llamadas requeridas`): **support@iyunshow.com**
+- **Consultas Comerciales y de Investigación por Escrito** (`sin necesidad de llamada`): **support@iyunshow.com**
 - **Cuenta Oficial en X**: [@YunShowAI](https://x.com/YunShowAI)
 - **Espejo de Investigación Abierta (China)**: [atomgit.com/iyunshow](https://atomgit.com/iyunshow)
 - **Seguridad y Correcciones**: Consulte nuestras políticas organizacionales en [`SECURITY.md`](https://github.com/iyunshow/.github/blob/main/SECURITY.md) y [`CONTRIBUTING.md`](https://github.com/iyunshow/.github/blob/main/CONTRIBUTING.md).
