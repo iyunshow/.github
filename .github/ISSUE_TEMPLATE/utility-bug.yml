@@ -1,0 +1,25 @@
+name: Utility or Spreadsheet Bug
+description: Report a bug in a zero-dependency CLI script, unit test, or Excel workbook formula.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: tool_name
+    attributes:
+      label: Tool or Workbook Name
+      placeholder: e.g., tools/quote_normalizer.py or templates/supplier-quote-comparison-de.xlsx
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps & Synthetic Input
+      description: Provide command flags or cell reference. Do not upload real supplier quotes or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Output
+    validations:
+      required: true

@@ -1,0 +1,29 @@
+name: Multilingual Terminology Refinement
+description: Suggest an improvement to executive business terminology in English, Simplified Chinese, German, or Spanish.
+title: "[i18n]: "
+labels: ["i18n", "documentation"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - English (en)
+        - Simplified Chinese (zh-CN)
+        - German (de)
+        - Spanish (es)
+    validations:
+      required: true
+  - type: input
+    id: file_path
+    attributes:
+      label: File Path
+      placeholder: e.g., playbooks/02-eu-2027-cbam-and-battery-passport/README.de.md
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Current Phrase vs Proposed Executive Phrasing
+    validations:
+      required: true

@@ -1,0 +1,26 @@
+name: Data or Compliance Update
+description: Report a factual erratum, citation issue, or regulatory milestone update (e.g., EU CBAM, Battery Passport, Incoterms).
+title: "[Data/Compliance]: "
+labels: ["documentation", "data-quality"]
+body:
+  - type: input
+    id: file_path
+    attributes:
+      label: Affected File or Dataset
+      placeholder: e.g., datasets/2026-q4-industrial-rfq/tables/regions.csv
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Observation & Suggested Update
+      description: Describe the discrepancy or regulatory update clearly. Never include confidential buyer or factory data.
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Reference URL
+      placeholder: https://...
+    validations:
+      required: false

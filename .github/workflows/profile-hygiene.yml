@@ -1,0 +1,49 @@
+name: Organization Profile Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-org-health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify multilingual profile parity and community health files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          required = [
+              "profile/README.md",
+              "profile/README.zh-CN.md",
+              "profile/README.de.md",
+              "profile/README.es.md",
+              "SECURITY.md",
+              "CODE_OF_CONDUCT.md",
+              "CONTRIBUTING.md",
+              "SUPPORT.md",
+              "LICENSE",
+              ".github/ISSUE_TEMPLATE/config.yml",
+              ".github/ISSUE_TEMPLATE/data-correction.yml",
+              ".github/ISSUE_TEMPLATE/translation-refinement.yml",
+              ".github/ISSUE_TEMPLATE/utility-bug.yml",
+              ".github/PULL_REQUEST_TEMPLATE.md",
+          ]
+          missing = [p for p in required if not Path(p).is_file()]
+          if missing:
+              print("Missing required org health files:", missing)
+              sys.exit(1)
+
+          for p in required[:4]:
+              text = Path(p).read_text(encoding="utf-8")
+              assert "support@iyunshow.com" in text, f"Missing official email in {p}"
+              assert "yunshow-export-toolkit" in text, f"Missing toolkit ref in {p}"
+              assert "china-sourcing-playbooks" in text, f"Missing sourcing playbooks ref in {p}"
+              assert "b2b-storefront-rfq-playbook" in text, f"Missing storefront playbook ref in {p}"
+              assert "iyunshow.github.io" in text, f"Missing portal ref in {p}"
+
+          print("All 14 organization health & 4-language profile checks passed.")
+          PY
